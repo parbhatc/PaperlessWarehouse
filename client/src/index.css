@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-industrial-dark text-gray-200 antialiased;
+  min-height: 100vh;
+  /* Safe area for notched devices */
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Touch-friendly tap targets */
+button, .btn-large, a[role="button"] {
+  min-height: 44px;
+}
+@media (min-width: 768px) {
+  button.p-touch-only, .p-touch-only { min-height: auto; }
+}
+
+/* Safe area for fixed header */
+.safe-area-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+/* Smooth horizontal scroll on touch devices */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Hide scrollbar on nav while keeping scroll */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Monospace for LP and codes */
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
